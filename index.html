@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resume — บุญญิษา ปานเพ็ชร์</title>
+
+  <!-- Earth-tone variables (มินิมอลเอิร์ธโทน) -->
+  <style>
+    :root{
+      --bg: #f2ede3;       /* พื้นหลังครีม */
+      --text: #5c4438;     /* ข้อความน้ำตาลเข้ม */
+      --muted: #8b7361;    /* ข้อความรอง */
+      --accent: #a67c52;   /* ปุ่ม/เน้น */
+      --card-bg: #e6d8c3;  /* การ์ด/บล็อก */
+      --border: #c8b29a;   /* เส้น/ขอบ */
+      --radius: 12px;
+      --maxw: 920px;
+      --shadow: 0 6px 18px rgba(92,68,56,0.06);
+      --font-sans: "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font-sans);
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.95));
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:28px;
+      border:1px solid var(--border);
+    }
+
+    /* NAVBAR */
+    .nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand .mini{
+      width:44px;height:44px;border-radius:10px;background:var(--card-bg);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text)
+    }
+    nav ul{
+      list-style:none;margin:0;padding:0;display:flex;gap:12px;align-items:center;
+    }
+    nav a{
+      text-decoration:none;color:var(--text);padding:8px 10px;border-radius:8px;
+    }
+    nav a:hover{background:transparent;border-bottom:2px solid var(--accent);color:var(--accent)}
+
+    /* Hamburger */
+    .hamburger{
+      display:none;
+      background:transparent;border:1px solid var(--border);padding:8px;border-radius:8px;
+    }
+
+    /* LAYOUT */
+    .grid{
+      display:grid;
+      grid-template-columns: 260px 1fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    /* LEFT SIDEBAR */
+    .card{
+      background:var(--card-bg);
+      padding:18px;border-radius:12px;border:1px solid var(--border);
+    }
+
+    .profile{
+      display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
+    }
+    .avatar{
+      width:140px;height:140px;border-radius:50%;
+      object-fit:cover;border:8px solid rgba(255,255,255,0.6);
+      box-shadow:0 6px 20px rgba(166,124,82,0.12);
+    }
+    h1{font-size:1.45rem;margin:0}
+    em{font-style:italic;color:var(--muted);display:block;margin-top:4px}
+
+    .divider{height:1px;background:var(--border);margin:12px 0;border-radius:2px}
+
+    .contact ol{padding-left:18px;margin:0}
+    .contact li{margin:8px 0;color:var(--muted)}
+    .contact .email{display:flex;gap:8px;align-items:center}
+
+    /* MAIN */
+    section{margin-bottom:18px;}
+    section h2{font-size:1.05rem;margin:0 0 8px 0;color:var(--text)}
+    .muted{color:var(--muted);font-size:0.95rem}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{background:transparent;border:1px dashed var(--border);padding:6px 10px;border-radius:999px;font-size:0.92rem;color:var(--text)}
+
+    /* EDUCATION/EMP HISTORY */
+    .item{background:rgba(255,255,255,0.5);padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:10px}
+
+    /* FOOTER */
+    footer{margin-top:10px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    /* RESPONSIVE */
+    @media (max-width:880px){
+      .grid{grid-template-columns:1fr;gap:12px}
+      nav ul{display:none}
+      .hamburger{display:block}
+      .container{padding:16px}
+    }
+
+    /* NAV OPEN (mobile) */
+    .nav-open nav ul{display:flex;flex-direction:column;gap:8px;background:var(--card-bg);padding:12px;border-radius:8px;width:100%;margin-top:8px}
+    .hide-on-desktop{display:none}
+    @media (max-width:880px){ .hide-on-desktop{display:block} }
+  </style>
+</head>
+<body>
+  <div class="container" id="page">
+    <div class="nav" role="navigation" aria-label="Main navigation">
+      <div class="brand">
+        <div class="mini">CV</div>
+        <div>
+          <div style="font-weight:700">บุญญิษา ปานเพ็ชร์</div>
+          <div class="muted" style="font-size:0.9rem">สาขา <em>สาขา: สาขาเทคโนโลยีดิจิตอลและสารสนเทศ</em></div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="hamburger" id="btnHamb" aria-expanded="false" aria-controls="mainNav">☰</button>
+
+        <nav id="mainNav">
+          <ul>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#employment">Employment History</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#selfassess">Self-Assessment</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- LEFT: Profile + Contact -->
+      <aside>
+        <div class="card profile" aria-labelledby="profile-heading">
+          <!-- รูปโปรไฟล์แบบวงกลม -->
+          <!-- แก้ src เป็นรูปของตัวเอง (ขนาดแนะนำ 400x400) -->
+          <img class="avatar" src="toey24.jpg" alt="รูปโปรไฟล์ของฉัน">
+
+          <h1 id="profile-heading">บุญญิษา ปานเพ็ชร์</h1>
+          <em>สาขา: สาขาเทคโนโลยีดิจิตอลและสารสนเทศ (em)</em>
+          <div class="muted" style="font-size:0.9rem;margin-top:6px">
+            คณะ: วิศวกรรมศาสตร์และเทคโนโลยี<br>
+            สถาบัน: <a href="สถาบันการจัดการปัญญาภิวัฒน์" target="_blank" rel="noopener">สถาบันการจัดการปัญญาภิวัฒน์</a>
+          </div>
+
+          <div class="divider" aria-hidden="true"></div>
+
+          <section id="about" class="muted" style="text-align:left">
+            <!-- ประวัติโดยย่อ -->
+            <strong>ประวัติโดยย่อ</strong>
+            <p style="margin:8px 0 0 0">นักศึกษาที่มีความสนใจด้านพัฒนาซอฟต์แวร์และ IT สนใจเรียนรู้เทคโนโลยีใหม่ ๆ มีทักษะพื้นฐานใน HTML, CSS, JavaScript และพร้อมฝึกงานเพื่อพัฒนาทักษะในสภาพแวดล้อมการทำงานจริง</p>
+          </section>
+
+          <div class="divider" aria-hidden="true"></div>
+
+          <section id="contact" style="width:100%;text-align:left">
+            <h2>Contact</h2>
+            <!-- ใช้ Ordered list ตามข้อกำหนด -->
+            <ol>
+              <li class="email">
+                <!-- ใช้ SVG แทน @ เพื่อกันสแปม -->
+                <span aria-hidden="k0623607620@gmail.com" title="k0623607620@gmail.com" style="display:inline-flex;align-items:center">
+                  <!-- small inline svg as image for @ -->
+                  <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" stroke="#8b7361" stroke-width="1.8" fill="none"></circle>
+                    <text x="12" y="16" text-anchor="middle" font-size="12" fill="#8b7361" font-family="Arial" font-weight="700">@</text>
+                  </svg>
+                </span>
+                <span style="margin-left:8px">student.id<span style="opacity:0.9">[at]</span>pim.ac.th</span>
+              </li>
+              <li>Phone: 062-715-4123</li>
+              <li>Address: 125 รามคำแหง68 แขวงหัวหมาก เขตบางกะปิ กทม. 10240</li>
+              <li>Portfolio / GitHub: <a href="https://example.github.io/resume/" target="_blank" rel="noopener">https://[user].github.io/resume/</a></li>
+            </ol>
+          </section>
+        </div>
+      </aside>
+
+      <!-- RIGHT: Main content -->
+      <main>
+        <section id="education" class="card" aria-labelledby="edu-heading">
+          <h2 id="edu-heading">Education</h2>
+          <div class="item">
+            <strong>ปริญญาตรี </strong>
+            <div class="muted">สาขาเทคโนโลยีสารสนเทศ — สถาบันการจัดการปัญญาภิวัฒน์ (PIM)</div>
+            <div style="margin-top:8px;font-size:0.95rem">คาดว่าจะจบ: 02/2570</div>
+          </div>
+          <!-- เพิ่มรายการการศึกษาได้ตามต้องการ -->
+        </section>
+
+        <section id="employment" class="card" aria-labelledby="emp-heading">
+          <h2 id="emp-heading">Employment History</h2>
+          <div class="item">
+           <h3>CP All Public Company Limited — Internship, 7-Eleven Store Staff</h3> 
+           <div class="meta">June 2021 – May 2025</div> 
+           <ul class="bullets"> <li>ให้บริการลูกค้าอย่างมืออาชีพในสภาพแวดล้อมที่มีความรวดเร็ว</li>
+             <li>จัดแสดงสินค้า ตรวจสอบสต็อก และดูแลความเรียบร้อยภายในร้าน</li> 
+             <li>ปฏิบัติตามมาตรฐาน SOP ของบริษัท</li> 
+        </section>
+
+        <section id="skills" class="card" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Skills</h2>
+          <p class="muted">ใช้ความรู้ที่เรียนมาและเพิ่มเติม:</p>
+          <div class="skills" aria-hidden="false">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">Bootstrap</span>
+            <span class="skill">Git / GitHub</span>
+            <span class="skill">Basic Java (optional)</span>
+          </div>
+        </section>
+
+        <section id="other" class="card" aria-labelledby="other-heading">
+          <h2 id="other-heading">Other / Projects</h2>
+          <div class="item">
+            <strong>โปรเจกต์: เว็บไซต์แนะนำตัว</strong>
+            <div class="muted">กำลังพัฒนาทักษะด้านการพัฒนาโปรแกรมและการแก้ปัญหาทางเทคนิค สนใจการสร้างระบบและเครื่องมือที่ช่วยให้การทำงานมีประสิทธิภาพมากขึ้น สามารถดูผลงานบางส่วนได้ที่ GitHub</div>
+          </div>
+        </section>
+
+        <!-- Self-assessment ตามที่ผู้สอนได้ให้ -->
+        <section id="selfassess" class="card" aria-labelledby="sa-heading">
+          <h2 id="sa-heading">Self-Assessment Report for IP1 (My Resume)</h2>
+
+          <p class="muted"><strong>คำสั่ง:</strong> ให้ทำการคัดลอกเอกสารนี้ และประเมินตนเองตาม rubric ด้านล่าง (กรอกชื่อ-นามสกุล รหัส สาขา กลุ่มเรียน และลิงก์เว็บ)</p>
+
+          <form onsubmit="return false" style="display:grid;gap:8px;margin-top:8px">
+            <label>ชื่อ - นามสกุล: <input type="text" placeholder="กรอกชื่อ นามสกุล" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border)"></label>
+            <label>รหัสนักศึกษา: <input type="text" placeholder="กรอกรหัสนักศึกษา" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border)"></label>
+            <label>สาขา: <input type="text" placeholder="สาขา" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border)"></label>
+            <label>กลุ่มเรียน: <input type="text" placeholder="G1 / G2 / G3" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border)"></label>
+            <label>Link ไปยัง Webpage: <input type="url" placeholder="https://[user].github.io/resume/" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--border)"></label>
+          </form>
+
+          <div style="margin-top:12px;overflow:auto">
+            <table style="width:100%;border-collapse:collapse">
+              <thead>
+                <tr style="text-align:left">
+                  <th style="padding:8px;border-bottom:1px solid var(--border)">Category</th>
+                  <th style="padding:8px;border-bottom:1px solid var(--border)">เกณฑ์การประเมิน</th>
+                  <th style="padding:8px;border-bottom:1px solid var(--border)">คะแนน (0-5)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="padding:8px;border-bottom:1px solid var(--border)">การออกแบบและความสวยงาม</td><td style="padding:8px;border-bottom:1px solid var(--border)">ความน่าสนใจของการออกแบบและการจัดวาง</td><td style="padding:8px;border-bottom:1px solid var(--border)"> </td></tr>
+                <tr><td style="padding:8px;border-bottom:1px solid var(--border)">การออกแบบ Responsive</td><td style="padding:8px;border-bottom:1px solid var(--border)">เมนู Hamburger และการแสดงผลบนหน้าจอเล็ก</td><td style="padding:8px;border-bottom:1px solid var(--border)"> </td></tr>
+                <tr><td style="padding:8px;border-bottom:1px solid var(--border)">ฟังก์ชั่น Navbar</td><td style="padding:8px;border-bottom:1px solid var(--border)">Navbar Toggle + Anchor links</td><td style="padding:8px;border-bottom:1px solid var(--border)"> </td></tr>
+                <tr><td style="padding:8px;border-bottom:1px solid var(--border)">เนื้อหาให้ครบถ้วน</td><td style="padding:8px;border-bottom:1px solid var(--border)">มี About, Education, Employment, Skills, Contact</td><td style="padding:8px;border-bottom:1px solid var(--border)"> </td></tr>
+                <tr><td style="padding:8px;border-bottom:1px solid var(--border)">ใช้ HTML/CSS/JS</td><td style="padding:8px;border-bottom:1px solid var(--border)">ใช้ Bootstrap/CSS/JS อย่างเหมาะสม</td><td style="padding:8px;border-bottom:1px solid var(--border)"> </td></tr>
+                <tr><td style="padding:8px;border-bottom:1px solid var(--border)">รูปและการจัดรูปแบบ</td><td style="padding:8px;border-bottom:1px solid var(--border)">รูปโปรไฟล์วงกลม + tags ถูกต้อง</td><td style="padding:8px;border-bottom:1px solid var(--border)"> </td></tr>
+                <tr><td style="padding:8px">ลิ้งค์ไปยัง PIM</td><td style="padding:8px">มีลิงก์ไปยัง http://pim.ac.th</td><td style="padding:8px"> </td></tr>
+              </tbody>
+            </table>
+            <p class="muted" style="margin-top:8px">คู่มือการให้คะแนน: 35-40 ดีเยี่ยม / 25-34 ดี / 15-24 ปรับปรุง / 5-14 ต้องปรับปรุง / 0-4 แทบไม่มี</p>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Navbar toggle for small screens
+    (function(){
+      const btn = document.getElementById('btnHamb');
+      const page = document.getElementById('page');
+      const nav = document.getElementById('mainNav');
+
+      btn.addEventListener('click', function(){
+        const expanded = this.getAttribute('aria-expanded') === 'true';
+        this.setAttribute('aria-expanded', String(!expanded));
+        page.classList.toggle('nav-open');
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', function(e){
+          const href = this.getAttribute('href');
+          const target = document.querySelector(href);
+          if(target){
+            e.preventDefault();
+            // close nav on mobile after click
+            page.classList.remove('nav-open');
+            btn.setAttribute('aria-expanded', 'false');
+            const top = target.getBoundingClientRect().top + window.pageYOffset - 14;
+            window.scrollTo({top,behavior:'smooth'});
+            // update URL hash without jump (for accessibility)
+            history.replaceState(null, '', href);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
